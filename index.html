@@ -140,8 +140,12 @@ h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold) 10%,#f6e7c
   background:rgba(10,10,12,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:4px 8px;border-radius:999px}
 .card .live i{width:6px;height:6px;border-radius:50%;background:#3ddc84}
 .card .txt{position:absolute;left:calc(var(--cw) * .08);right:calc(var(--cw) * .08);bottom:calc(var(--cw) * .075);z-index:3}
-.card .txt b{display:block;font:400 clamp(19px,calc(var(--cw) * .125),40px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .txt span{display:block;margin-top:5px;font-size:clamp(11px,calc(var(--cw) * .058),15px);color:rgba(241,238,232,.62);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* iPhone-style type: SF Pro on Apple devices, Inter (its closest look-alike) elsewhere */
+.card .txt{--ios:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+.card .txt b{display:block;font:600 clamp(16px,calc(var(--cw) * .095),30px)/1.15 var(--ios);letter-spacing:-.022em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .txt span{display:block;margin-top:3px;font:500 clamp(11px,calc(var(--cw) * .056),15px)/1.3 var(--ios);letter-spacing:-.005em;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.soon .txt b{color:rgba(255,255,255,.6)}
+.card.soon .txt span{color:rgba(255,255,255,.38)}
 .card .open{position:absolute;right:calc(var(--cw) * .08);bottom:calc(var(--cw) * .085);z-index:3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#111;opacity:0;transform:scale(.6);transition:.4s cubic-bezier(.2,.7,.2,1)}
 .card .open svg{width:13px;height:13px}
 .card.real:hover .open{opacity:1;transform:none}
