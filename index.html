@@ -101,7 +101,8 @@ h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold) 10%,#f6e7c
 .ribbon.drag{cursor:grabbing}
 /* soft colour pool behind the glass (inside the ribbon so the blur has something to refract) */
 .pool{position:absolute;inset:0;pointer-events:none}
-.pool i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+/* soft blobs drawn as radial gradients (no filter: iOS Safari clips blurred layers into visible squares) */
+.pool i{position:absolute;opacity:.6;background:radial-gradient(closest-side,var(--c),rgba(0,0,0,0));animation:drift 18s ease-in-out infinite alternate}
 .pool i:nth-child(2){animation-duration:23s}.pool i:nth-child(3){animation-duration:20s;animation-delay:-6s}.pool i:nth-child(4){animation-duration:26s}
 @keyframes drift{to{transform:translate(4vw,-6%) scale(1.12)}}
 .track{position:relative;display:flex;gap:var(--gap);width:max-content;will-change:transform;padding-left:var(--gap)}
@@ -302,7 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="hint" data-i="rb.hint">Tap a card to open</div>
   </div>
   <div class="ribbon rv d1" id="ribbon" aria-label="Projects">
-    <div class="pool" aria-hidden="true"><i style="left:4%;top:18%;width:32vw;height:70%;background:#7a4a14"></i><i style="left:34%;top:30%;width:30vw;height:60%;background:#4a1d78"></i><i style="left:62%;top:12%;width:34vw;height:76%;background:#8a1f55"></i><i style="left:86%;top:28%;width:22vw;height:60%;background:#1d4d78"></i></div>
+    <div class="pool" aria-hidden="true"><i style="left:-4%;top:0;width:46vw;height:100%;--c:#7a4a14"></i><i style="left:24%;top:8%;width:44vw;height:92%;--c:#4a1d78"></i><i style="left:52%;top:0;width:48vw;height:100%;--c:#8a1f55"></i><i style="left:78%;top:6%;width:36vw;height:90%;--c:#1d4d78"></i></div>
     <div class="track" id="track"></div>
     <button class="nudge" id="nudge" aria-label="Scroll faster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
