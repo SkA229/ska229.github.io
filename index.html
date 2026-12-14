@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artur Skalatskyi — Product Developer</title>
+<meta name="description" content="Portfolio of Artur Skalatskyi: real products built end to end — Windows apps, web platforms, Telegram bots and servers.">
+<meta property="og:title" content="Artur Skalatskyi — Product Developer">
+<meta property="og:description" content="Real products built end to end: Windows apps, web platforms, Telegram bots and servers.">
+<meta property="og:image" content="assets/img/gb-site.jpg">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a0a0c'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23e8d3a4'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#111115; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#f1eee8; --muted:#9a978f; --dim:#6b6963;
+  --gold:#e3c98f; --gold2:#b9965a; --pink:#ff3d8b; --violet:#8b5cf6; --cyan:#38d5ef;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:22px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#111}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+/* grain + glow */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:.5}
+
+/* nav */
+body.in-detail nav{background:rgba(10,10,12,.72);backdrop-filter:blur(16px);border-color:var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:65;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(10,10,12,.72);backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:italic 26px/1 var(--serif);letter-spacing:.2px}
+.logo span{color:var(--gold)}
+.nav-r{display:flex;align-items:center;gap:26px}
+.nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--muted);font:600 12px var(--sans);letter-spacing:.06em;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--text);color:#111}
+
+/* hero */
+.hero{position:relative;display:flex;align-items:center;padding:132px 0 56px}
+.bgfx{position:absolute;top:0;left:0;right:0;height:1500px;overflow:hidden;pointer-events:none;z-index:-1}
+.bgfx .glow{position:absolute}
+.hero>.wrap{width:100%}
+.hero .g1{width:620px;height:620px;background:#5b3a12;top:-180px;right:-120px}
+.hero .g2{width:520px;height:520px;background:#3b1a5e;bottom:-220px;left:-160px;opacity:.45}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(227,201,143,.28);padding:8px 14px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.15);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
+h1{font:400 clamp(50px,8vw,108px)/.95 var(--serif);letter-spacing:-.02em;margin:28px 0 24px}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold) 10%,#f6e7c3 45%,var(--gold2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:620px}
+.lead b{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{background:transparent;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:600 15px var(--sans);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;cursor:pointer;border:1px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-solid{background:var(--text);color:#111}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(241,238,232,.45)}
+.btn-ghost{border-color:var(--line2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:48px;margin-top:72px;padding-top:32px;border-top:1px solid var(--line)}
+.hero-stats div{min-width:120px}
+.hero-stats b{display:block;font:400 44px/1 var(--serif);color:var(--text)}
+.hero-stats span{font-size:13px;color:var(--dim)}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid var(--line2);border-radius:12px}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+.stats-row{padding:70px 0 10px}
+.stats-row .hero-stats{margin-top:0}
+
+/* ribbon */
+.ribbon-sec{position:relative;display:flex;flex-direction:column;padding:128px 0 30px}
+.ribbon-head{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:0;width:100%;text-align:center}
+.ribbon-head .hint{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#84817a}
+.ribbon-head .kicker{color:#9a978f}
+.ribbon-head .kicker:before,.ribbon-head .kicker:after{background:#84817a}
+.hero-cta{margin-top:10px;justify-content:center}
+.kicker.c{justify-content:center}
+.kicker.c:after{content:"";width:34px;height:1px;background:var(--dim)}
+.stats-row .hero-stats{justify-content:center;text-align:center;gap:20px 80px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+/* 7–8 cards across the screen, 5:6 like the user's 2.5×3 cm */
+.ribbon{--cw:clamp(150px,calc((100vw - 7 * var(--gap)) / 7.4),360px);--gap:clamp(16px,1.6vw,34px);
+  position:relative;overflow:hidden;padding:70px 0 80px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+  mask-composite:intersect}
+.ribbon.drag{cursor:grabbing}
+/* soft colour pool behind the glass (inside the ribbon so the blur has something to refract) */
+.pool{position:absolute;inset:0;pointer-events:none}
+.pool i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.pool i:nth-child(2){animation-duration:23s}.pool i:nth-child(3){animation-duration:20s;animation-delay:-6s}.pool i:nth-child(4){animation-duration:26s}
+@keyframes drift{to{transform:translate(4vw,-6%) scale(1.12)}}
+.track{position:relative;display:flex;gap:var(--gap);width:max-content;will-change:transform;padding-left:var(--gap)}
+.card{--a:var(--gold);--rad:calc(var(--cw) * .22);position:relative;flex:0 0 auto;width:var(--cw);height:calc(var(--cw) * 1.2);border-radius:var(--rad);
+  animation:bob var(--dur,7s) ease-in-out infinite;animation-delay:var(--del,0s)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-.5deg)}50%{transform:translateY(-2px) rotate(.3deg)}75%{transform:translateY(6px) rotate(.4deg)}}
+/* iOS-style frosted glass */
+.card-in{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.10) 100%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(255,255,255,.03),inset 0 -12px 30px -18px rgba(255,255,255,.18),0 24px 60px -26px rgba(0,0,0,.85);
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .6s,border-color .5s}
+.card-in:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(120% 60% at 20% -10%,rgba(255,255,255,.22),transparent 55%)}
+.card.real{cursor:pointer}
+.card.real:hover .card-in{transform:translateY(-8px) scale(1.035);border-color:rgba(255,255,255,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 34px 80px -26px var(--a)}
+.card .pic{position:absolute;left:calc(var(--cw) * .055);right:calc(var(--cw) * .055);top:calc(var(--cw) * .055);height:62%;
+  border-radius:calc(var(--rad) - var(--cw) * .055);overflow:hidden;box-shadow:0 8px 24px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.card.real:hover img{transform:scale(1.07)}
+.card .live{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:5px;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#d6fbe6;
+  background:rgba(10,10,12,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:4px 8px;border-radius:999px}
+.card .live i{width:6px;height:6px;border-radius:50%;background:#3ddc84}
+.card .txt{position:absolute;left:calc(var(--cw) * .08);right:calc(var(--cw) * .08);bottom:calc(var(--cw) * .075);z-index:3}
+.card .txt b{display:block;font:400 clamp(19px,calc(var(--cw) * .125),40px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .txt span{display:block;margin-top:5px;font-size:clamp(11px,calc(var(--cw) * .058),15px);color:rgba(241,238,232,.62);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .open{position:absolute;right:calc(var(--cw) * .08);bottom:calc(var(--cw) * .085);z-index:3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#111;opacity:0;transform:scale(.6);transition:.4s cubic-bezier(.2,.7,.2,1)}
+.card .open svg{width:13px;height:13px}
+.card.real:hover .open{opacity:1;transform:none}
+.card.real:hover .txt{right:calc(var(--cw) * .08 + 34px)}
+.card.soon .card-in{background:linear-gradient(150deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 45%,rgba(255,255,255,.06) 100%)}
+.card.soon .plus{position:absolute;top:40%;left:50%;width:calc(var(--cw) * .24);height:calc(var(--cw) * .24);transform:translate(-50%,-50%);border-radius:30%;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);display:grid;place-items:center;color:rgba(255,255,255,.55)}
+.card.soon .plus svg{width:42%;height:42%}
+.card.soon .txt b{color:rgba(241,238,232,.55)}
+.card.soon .txt span{color:rgba(241,238,232,.35)}
+.nudge{position:absolute;top:50%;right:14px;z-index:3;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(10,10,12,.25);backdrop-filter:blur(8px);color:var(--text);
+  display:grid;place-items:center;cursor:pointer;opacity:.28;transition:opacity .5s,border-color .5s,transform .3s}
+.nudge svg{width:18px;height:18px}
+.nudge:hover,.nudge:focus-visible{opacity:.9;border-color:rgba(227,201,143,.45);outline:none}
+.nudge:active{transform:scale(.92)}
+
+/* project detail */
+.detail{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(40px) scale(.985);
+  transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.detail.open{visibility:visible;opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+.detail .proj{display:none;border-top:0;padding-top:120px}
+.detail .proj.on{display:block}
+.back{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:70;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border-radius:999px;
+  background:rgba(20,20,24,.75);backdrop-filter:blur(14px);border:1px solid var(--line2);color:var(--text);font:600 14px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .15s,border-color .3s}
+.back svg{width:16px;height:16px}
+.back:hover{border-color:var(--gold)}
+body.in-detail .back{opacity:1;pointer-events:auto}
+body.in-detail{overflow:hidden}
+.next-proj{display:flex;justify-content:center;padding:20px 0 100px}
+
+/* section heads */
+section{position:relative}
+.sec{padding:130px 0}
+.kicker{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:34px;height:1px;background:var(--dim)}
+h2{font:400 clamp(40px,5.4vw,72px)/1.02 var(--serif);letter-spacing:-.015em;margin:20px 0 18px}
+h2 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--muted);max-width:600px;font-size:18px}
+
+/* project */
+.proj{padding:110px 0;border-top:1px solid var(--line);overflow:hidden}
+.proj-head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:56px}
+.proj-num{font:500 12px var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.proj h3{font:400 clamp(46px,6.5vw,92px)/.95 var(--serif);letter-spacing:-.02em;margin:18px 0 14px}
+.proj .tag{font-size:19px;color:var(--muted);max-width:520px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;font-size:14px}
+.meta dt{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.meta dd{color:var(--text)}
+.proj .cta{margin-top:30px}
+
+.gb .btn-solid{background:linear-gradient(100deg,var(--pink),var(--violet));color:#fff}
+.gb .btn-solid:hover{box-shadow:0 14px 34px -10px rgba(255,61,139,.6)}
+.buh .btn-solid{background:linear-gradient(100deg,#f3dfb0,var(--gold2));color:#1a1408}
+.buh .btn-solid:hover{box-shadow:0 14px 34px -10px rgba(227,201,143,.5)}
+
+/* showcase */
+.stage{position:relative;border-radius:28px;padding:56px 56px 0;overflow:hidden;border:1px solid var(--line)}
+.gb .stage{background:radial-gradient(120% 90% at 80% 0%,rgba(139,92,246,.35),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(255,61,139,.28),transparent 60%),#0e0915}
+.buh .stage{background:radial-gradient(120% 90% at 20% 0%,rgba(185,150,90,.28),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(40,70,140,.30),transparent 60%),#0f0e0c}
+.browser{border-radius:14px 14px 0 0;overflow:hidden;background:#16161a;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);cursor:zoom-in}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#1c1c21;border-bottom:1px solid rgba(255,255,255,.06)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a40}
+.browser .bar i:nth-child(1){background:#ff5f57}.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+.browser .url{margin-left:14px;flex:1;max-width:360px;background:#111114;border-radius:7px;padding:5px 12px;font:500 12px var(--mono);color:var(--muted)}
+.browser img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.browser:hover img{transform:scale(1.015)}
+.phone{position:absolute;right:56px;bottom:-60px;width:230px;border-radius:34px;padding:9px;background:#0c0c0e;box-shadow:0 30px 80px -20px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12);cursor:zoom-in}
+.phone img{border-radius:26px;height:440px;width:100%;object-fit:cover;object-position:top}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#120d1a;cursor:zoom-in;position:relative}
+.shot img{width:100%;aspect-ratio:1148/900;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:12px;bottom:12px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(10,10,12,.75);backdrop-filter:blur(8px);padding:6px 10px;border-radius:8px;color:var(--text)}
+
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.feat{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);transition:border-color .3s,transform .3s}
+.feat:hover{border-color:var(--line2);transform:translateY(-3px)}
+.feat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px}
+.gb .feat .ic{background:rgba(255,61,139,.12);color:#ff7fb0}
+.buh .feat .ic{background:rgba(227,201,143,.12);color:var(--gold)}
+.feat .ic svg{width:21px;height:21px}
+.feat h4{font:600 17px var(--sans);margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--muted)}
+.feat.big{grid-column:span 1}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font:500 12px var(--mono);color:var(--muted)}
+.flow span{border:1px solid var(--line2);border-radius:8px;padding:5px 9px;color:var(--text)}
+.flow i{font-style:normal;color:var(--dim)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font:500 12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:56px}
+.skill{background:var(--bg);padding:34px 28px}
+.skill .n{font:500 12px var(--mono);color:var(--gold);letter-spacing:.12em}
+.skill h4{font:400 30px/1.1 var(--serif);margin:16px 0 10px}
+.skill p{font-size:14.5px;color:var(--muted)}
+
+/* contact */
+.contact{padding:150px 0 70px;text-align:center;overflow:hidden}
+.contact .g1{width:700px;height:500px;background:#5b3a12;left:50%;top:30%;transform:translateX(-50%);opacity:.35}
+.contact h2{font-size:clamp(52px,8vw,120px);line-height:.95}
+.contact .sub{margin:0 auto}
+.contact .cta{justify-content:center}
+.mail{font:500 14px var(--mono);color:var(--muted);margin-top:22px}
+.mail a:hover{color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(5,5,7,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
+.lb.open{display:flex;animation:fade .25s}
+.lb img{max-width:min(1400px,100%);max-height:100%;border-radius:12px;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+@keyframes fade{from{opacity:0}}
+
+@media (max-width:960px){
+  .proj-head{grid-template-columns:1fr;gap:34px}
+  .feats,.shots{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .phone{width:170px;right:24px;bottom:-40px}.phone img{height:330px}
+  .stage{padding:34px 28px 0}
+  .nav-links{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .feats,.shots,.skills{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .phone{display:none}
+  .ribbon{--cw:42vw}
+  .ribbon-head .hint{display:none}
+  .stats-row .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:30px 10px}
+  .ribbon-sec{padding-top:96px}
+  .nudge{right:8px;opacity:.4}
+  .back{top:12px}
+  .logo{font-size:22px}
+  .stage{padding:22px 16px 0;border-radius:20px}
+  .hero-stats{gap:28px}
+  .sec,.proj{padding:90px 0}
+  .btn{height:50px;padding:0 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a href="#top" class="logo">Artur <span>S.</span></a>
+  <div class="nav-r">
+    <div class="nav-links">
+      <a href="#work" data-i="nav.work">Work</a>
+      <a href="#skills" data-i="nav.skills">What I do</a>
+      <a href="#contact" data-i="nav.contact">Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en">EN</button><button data-l="uk">UA</button>
+    </div>
+  </div>
+</div></nav>
+
+<div class="bgfx" aria-hidden="true"><div class="glow" style="width:620px;height:620px;background:#5b3a12;top:-180px;right:-120px"></div><div class="glow" style="width:560px;height:560px;background:#3b1a5e;top:420px;left:-200px;opacity:.4"></div></div>
+<header class="ribbon-sec" id="top">
+  <span id="work"></span>
+  <div class="wrap ribbon-head rv">
+    <div class="kicker c" data-i="rb.k">Projects</div>
+    <div class="hint" data-i="rb.hint">Tap a card to open</div>
+  </div>
+  <div class="ribbon rv d1" id="ribbon" aria-label="Projects">
+    <div class="pool" aria-hidden="true"><i style="left:4%;top:18%;width:32vw;height:70%;background:#7a4a14"></i><i style="left:34%;top:30%;width:30vw;height:60%;background:#4a1d78"></i><i style="left:62%;top:12%;width:34vw;height:76%;background:#8a1f55"></i><i style="left:86%;top:28%;width:22vw;height:60%;background:#1d4d78"></i></div>
+    <div class="track" id="track"></div>
+    <button class="nudge" id="nudge" aria-label="Scroll faster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="wrap">
+    <div class="cta hero-cta rv d2">
+      <a href="https://t.me/FaskalOPS" target="_blank" rel="noopener" class="btn btn-solid"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z"/></svg><span data-i="hero.cta2">Message on Telegram</span></a>
+      <a href="mailto:skalatskiyaa@gmail.com" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    </div>
+  </div>
+</header>
+
+<section class="stats-row">
+  <div class="wrap">
+    <div class="hero-stats rv">
+      <div><b>2</b><span data-i="stat.1">live products</span></div>
+      <div><b>4</b><span data-i="stat.2">languages shipped</span></div>
+      <div><b>100+</b><span data-i="stat.3">automated tests</span></div>
+      <div><b>24/7</b><span data-i="stat.4">running in production</span></div>
+    </div>
+  </div>
+</section>
+
+<button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><span data-i="back">All projects</span></button>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true">
+<main>
+
+<!-- ================= GAMEBLOCKER ================= -->
+<section class="proj gb" id="p-gameblocker">
+  <div class="glow" style="width:600px;height:600px;background:#5b1a4a;right:-200px;top:0;opacity:.35"></div>
+  <div class="wrap" style="position:relative">
+    <div class="proj-head">
+      <div class="rv">
+        <div class="proj-num">01 — <span data-i="gb.kind">Windows app + cloud service</span></div>
+        <h3>GameBlocker</h3>
+        <p class="tag" data-i="gb.tag">Locks every video game on a PC for the time you choose. No “just five more minutes” — only a trusted person or support can end it early.</p>
+        <div class="cta">
+          <a href="https://getgameblocker.com/" target="_blank" rel="noopener" class="btn btn-solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i="gb.cta1">Download for Windows</span></a>
+          <a href="https://getgameblocker.com/" target="_blank" rel="noopener" class="btn btn-ghost"><span data-i="gb.cta2">Visit website</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+      <dl class="meta rv d1">
+        <div><dt data-i="m.role">Role</dt><dd data-i="m.roleV">Everything: idea, design, code, launch</dd></div>
+        <div><dt data-i="m.platform">Platform</dt><dd>Windows 10 / 11 · Web · Telegram</dd></div>
+        <div><dt data-i="m.langs">Languages</dt><dd>English · Українська · Русский · Polski</dd></div>
+        <div><dt data-i="m.status">Status</dt><dd data-i="gb.status">Live · free with Pro plan</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage rv">
+      <div class="browser" data-full="assets/img/gb-site.jpg">
+        <div class="bar"><i></i><i></i><i></i><div class="url">getgameblocker.com</div></div>
+        <img src="assets/img/gb-site.jpg" alt="GameBlocker website" loading="lazy">
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="shot rv" data-full="assets/img/gb-app-lock.jpg"><img src="assets/img/gb-app-lock.jpg" alt="Start a lock" loading="lazy"><figcaption data-i="gb.s1">Start a lock</figcaption></figure>
+      <figure class="shot rv d1" data-full="assets/img/gb-app-active.jpg"><img src="assets/img/gb-app-active.jpg" alt="Active lock" loading="lazy"><figcaption data-i="gb.s2">Games blocked</figcaption></figure>
+      <figure class="shot rv d2" data-full="assets/img/gb-app-stats.jpg"><img src="assets/img/gb-app-stats.jpg" alt="Statistics" loading="lazy"><figcaption data-i="gb.s3">Statistics</figcaption></figure>
+    </div>
+
+    <div class="feats">
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h4 data-i="gb.f1t">Every game, every store</h4>
+        <p data-i="gb.f1">Detects and closes games from Steam, Epic, GOG, EA, Ubisoft, Battle.net, Riot, Xbox and more — launchers stay open for shopping and updates.</p>
+      </div>
+      <div class="feat rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h4 data-i="gb.f2t">Can't be cheated</h4>
+        <p data-i="gb.f2">Runs as a protected system service with encrypted state. A lock can be extended, never shortened. Unlocks are cryptographically signed by the server.</p>
+      </div>
+      <div class="feat rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 4 3 11l7 2 2 7z"/><path d="m10 13 4-4"/></svg></div>
+        <h4 data-i="gb.f3t">Unlock in ~3 seconds</h4>
+        <p data-i="gb.f3">Support approves a request in Telegram or the web dashboard — the PC unlocks within seconds.</p>
+        <div class="flow"><span data-i="gb.fl1">Request</span><i>→</i><span>Telegram</span><i>→</i><span data-i="gb.fl2">Approve</span><i>→</i><span data-i="gb.fl3">Unlocked</span></div>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11l2 2 4-4"/></svg></div>
+        <h4 data-i="gb.f4t">Trusted person</h4>
+        <p data-i="gb.f4">A parent, partner or friend gets the early-unlock code by email — and can be told about attempts to get around the lock.</p>
+      </div>
+      <div class="feat rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3"/></svg></div>
+        <h4 data-i="gb.f5t">Browser extension</h4>
+        <p data-i="gb.f5">Gaming websites, videos and streams are hidden in the browser while the lock is on.</p>
+      </div>
+      <div class="feat rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></div>
+        <h4 data-i="gb.f6t">Schedules, Pomodoro, limits</h4>
+        <p data-i="gb.f6">Standard locks, weekly schedules, Pomodoro and daily limits, plus statistics of your progress.</p>
+      </div>
+    </div>
+    <div class="stack rv">
+      <span>C# / .NET</span><span>WPF</span><span>Windows Service</span><span>ASP.NET Core</span><span>PostgreSQL</span><span>Docker</span><span>Telegram Bot API</span><span>ECDSA</span><span>Browser extension</span><span>Payments</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUHGALTER ================= -->
+<section class="proj buh" id="p-accounting">
+  <div class="glow" style="width:600px;height:600px;background:#4a3510;left:-220px;top:10%;opacity:.35"></div>
+  <div class="wrap" style="position:relative">
+    <div class="proj-head">
+      <div class="rv">
+        <div class="proj-num">02 — <span data-i="buh.kind">Business website + CRM</span></div>
+        <h3 data-i="buh.name">Accounting Practice</h3>
+        <p class="tag" data-i="buh.tag">A premium website for a Ukrainian accountant with 20+ years of experience — free tax calculators for visitors, and a private admin panel with a Telegram bot behind it.</p>
+        <div class="cta">
+          <a href="https://buhgalter-sk.com/" target="_blank" rel="noopener" class="btn btn-solid"><span data-i="buh.cta1">Open live site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+      <dl class="meta rv d1">
+        <div><dt data-i="m.role">Role</dt><dd data-i="m.roleV">Everything: idea, design, code, launch</dd></div>
+        <div><dt data-i="m.platform">Platform</dt><dd data-i="buh.platform">Web · mobile · Telegram</dd></div>
+        <div><dt data-i="m.client">Client</dt><dd data-i="buh.client">Real accounting business</dd></div>
+        <div><dt data-i="m.status">Status</dt><dd data-i="buh.status">Live · buhgalter-sk.com</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage rv">
+      <div class="browser" data-full="assets/img/buh-site.jpg">
+        <div class="bar"><i></i><i></i><i></i><div class="url">buhgalter-sk.com</div></div>
+        <img src="assets/img/buh-site.jpg" alt="Accounting website" loading="lazy">
+      </div>
+      <div class="phone" data-full="assets/img/buh-mobile.jpg"><img src="assets/img/buh-mobile.jpg" alt="Mobile version" loading="lazy"></div>
+    </div>
+
+    <div class="feats">
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18h6"/></svg></div>
+        <h4 data-i="buh.f1t">Free calculators</h4>
+        <p data-i="buh.f1">Taxes for sole proprietors, salary, VAT and currency — useful tools that bring visitors back.</p>
+      </div>
+      <div class="feat rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h4 data-i="buh.f2t">Leads straight to Telegram</h4>
+        <p data-i="buh.f2">Every request from the site lands in a Telegram bot instantly, with “Take” / “Done” buttons.</p>
+      </div>
+      <div class="feat rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+        <h4 data-i="buh.f3t">Private admin panel</h4>
+        <p data-i="buh.f3">Clients, requests, tax calendar and activity log — live updates, charts, hotkeys, login by Telegram code.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg></div>
+        <h4 data-i="buh.f4t">Security built in</h4>
+        <p data-i="buh.f4">Rate limits, CSP, attack detection with Telegram alerts, spam protection and roles for staff.</p>
+      </div>
+      <div class="feat rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h4 data-i="buh.f5t">Encrypted backups</h4>
+        <p data-i="buh.f5">Daily AES-256 encrypted backups with verification and one-command restore.</p>
+      </div>
+      <div class="feat rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h4 data-i="buh.f6t">Fast, on every screen</h4>
+        <p data-i="buh.f6">Hand-crafted design that feels premium on desktop and phone, served from its own server behind Cloudflare.</p>
+      </div>
+    </div>
+    <div class="stack rv">
+      <span>ASP.NET Core</span><span>Vanilla JS</span><span>HTML / CSS</span><span>PostgreSQL</span><span>Docker</span><span>Cloudflare</span><span>Telegram Bot API</span><span>AES-256-GCM</span>
+    </div>
+  </div>
+</section>
+<div class="next-proj"><button class="btn btn-ghost" id="back2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><span data-i="back">All projects</span></button></div>
+</main>
+</div>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec" id="skills" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="center"><div class="kicker c rv" data-i="sk.k">What I do</div>
+    <h2 class="rv d1"><span data-i="sk.h1">From idea</span> <em data-i="sk.h2">to launch.</em></h2>
+    <p class="sub rv d2" data-i="sk.sub">You get a working product, not a pile of code: it is designed, tested, deployed and kept running.</p></div>
+    <div class="skills rv">
+      <div class="skill"><div class="n">01</div><h4 data-i="sk.1t">Websites</h4><p data-i="sk.1">Landing pages and business sites with a premium look, fast on any device, with lead forms and tools.</p></div>
+      <div class="skill"><div class="n">02</div><h4 data-i="sk.2t">Desktop apps</h4><p data-i="sk.2">Windows applications and background services with a modern interface and installer.</p></div>
+      <div class="skill"><div class="n">03</div><h4 data-i="sk.3t">Bots &amp; panels</h4><p data-i="sk.3">Telegram bots, admin panels and CRMs that let a business run from a phone.</p></div>
+      <div class="skill"><div class="n">04</div><h4 data-i="sk.4t">Servers &amp; launch</h4><p data-i="sk.4">APIs, databases, Docker, domains, HTTPS, backups and security — everything to stay online.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="glow g1"></div>
+  <div class="wrap" style="position:relative">
+    <div class="kicker c rv" data-i="c.k">Contact</div>
+    <h2 class="rv d1"><span data-i="c.h1">Have an idea?</span><br><em data-i="c.h2">Let's build it.</em></h2>
+    <p class="sub rv d2" data-i="c.sub">Write to me — I usually reply within a day.</p>
+    <div class="cta rv d3">
+      <a href="https://t.me/FaskalOPS" target="_blank" rel="noopener" class="btn btn-solid"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13 1.2 11.5c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z"/></svg>@FaskalOPS</a>
+      <a href="mailto:skalatskiyaa@gmail.com" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    </div>
+    <p class="mail rv d3"><a href="mailto:skalatskiyaa@gmail.com">skalatskiyaa@gmail.com</a></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Artur Skalatskyi</span><span data-i="foot">Designed &amp; built by me.</span></div></footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+const T={
+uk:{
+"nav.work":"Роботи","nav.skills":"Що я роблю","nav.contact":"Контакти",
+"hero.eyebrow":"Відкритий до проєктів","hero.h1a":"Створюю продукти,","hero.h1b":"якими справді користуються.",
+"hero.lead":"Артур Скалацький — розробник продуктів з України. Доводжу ідею до <b>живого продукту</b>: програма для ПК, сайт, сервер, Telegram-бот, оплати й підтримка — спроєктовано, зроблено й запущено однією людиною.",
+"hero.cta1":"Дивитися роботи","hero.cta2":"Написати в Telegram",
+"stat.1":"живі продукти","stat.2":"мови інтерфейсу","stat.3":"автотестів","stat.4":"працюють у продакшені",
+"gb.kind":"Програма для Windows + хмарний сервіс",
+"gb.tag":"Блокує всі відеоігри на ПК на обраний час. Ніяких «ще п'ять хвилин» — достроково зняти блокування може лише довірена людина або підтримка.",
+"gb.cta1":"Завантажити для Windows","gb.cta2":"Відкрити сайт",
+"m.role":"Роль","m.roleV":"Усе: ідея, дизайн, код, запуск","m.platform":"Платформа","m.langs":"Мови","m.status":"Статус","m.client":"Клієнт",
+"gb.status":"Працює · безкоштовно + Pro",
+"gb.s1":"Нове блокування","gb.s2":"Ігри заблоковано","gb.s3":"Статистика",
+"gb.f1t":"Усі ігри, усі магазини","gb.f1":"Знаходить і закриває ігри зі Steam, Epic, GOG, EA, Ubisoft, Battle.net, Riot, Xbox та інших — лаунчери лишаються відкритими для покупок і оновлень.",
+"gb.f2t":"Не обійти","gb.f2":"Працює як захищена системна служба із зашифрованим станом. Блокування можна продовжити, але не скоротити. Розблокування підписуються сервером криптографічно.",
+"gb.f3t":"Розблокування за ~3 секунди","gb.f3":"Підтримка схвалює запит у Telegram або веб-панелі — і ПК розблоковується за кілька секунд.",
+"gb.fl1":"Запит","gb.fl2":"Схвалити","gb.fl3":"Розблоковано",
+"gb.f4t":"Довірена людина","gb.f4":"Батьки, партнер чи друг отримують код дострокового розблокування на пошту — і можуть дізнаватися про спроби обійти блокування.",
+"gb.f5t":"Розширення для браузера","gb.f5":"Поки блокування активне, ігрові сайти, відео та стріми в браузері приховані.",
+"gb.f6t":"Розклад, Pomodoro, ліміти","gb.f6":"Звичайні блокування, тижневий розклад, Pomodoro і денні ліміти, а також статистика прогресу.",
+"buh.kind":"Сайт для бізнесу + CRM","buh.name":"Бухгалтерія",
+"buh.tag":"Преміальний сайт для бухгалтера з понад 20-річним досвідом — безкоштовні податкові калькулятори для відвідувачів і закрита панель адміністратора з Telegram-ботом.",
+"buh.cta1":"Відкрити сайт","buh.platform":"Веб · мобільний · Telegram","buh.client":"Реальна бухгалтерська практика","buh.status":"Працює · buhgalter-sk.com",
+"buh.f1t":"Безкоштовні калькулятори","buh.f1":"Податки ФОП, зарплата, ПДВ і валюта — корисні інструменти, заради яких відвідувачі повертаються.",
+"buh.f2t":"Заявки одразу в Telegram","buh.f2":"Кожна заявка з сайту миттєво приходить у Telegram-бот з кнопками «Беру» / «Готово».",
+"buh.f3t":"Закрита панель","buh.f3":"Клієнти, заявки, податковий календар і журнал дій — живе оновлення, графіки, гарячі клавіші, вхід кодом з Telegram.",
+"buh.f4t":"Вбудований захист","buh.f4":"Обмеження запитів, CSP, виявлення атак зі сповіщенням у Telegram, захист від спаму та ролі для співробітників.",
+"buh.f5t":"Зашифровані бекапи","buh.f5":"Щоденні резервні копії з шифруванням AES-256, перевіркою і відновленням однією командою.",
+"buh.f6t":"Швидко на будь-якому екрані","buh.f6":"Авторський дизайн, що виглядає преміально на комп'ютері й телефоні, на власному сервері за Cloudflare.",
+"sk.k":"Що я роблю","sk.h1":"Від ідеї","sk.h2":"до запуску.","sk.sub":"Ви отримуєте робочий продукт, а не купу коду: спроєктований, протестований, запущений і підтримуваний.",
+"sk.1t":"Сайти","sk.1":"Лендинги й сайти для бізнесу з преміальним виглядом, швидкі на будь-якому пристрої, із заявками та інструментами.",
+"sk.2t":"Програми для ПК","sk.2":"Застосунки та фонові служби для Windows із сучасним інтерфейсом та інсталятором.",
+"sk.3t":"Боти й панелі","sk.3":"Telegram-боти, адмін-панелі та CRM, з якими бізнесом можна керувати з телефона.",
+"sk.4t":"Сервери й запуск","sk.4":"API, бази даних, Docker, домени, HTTPS, бекапи та безпека — усе, щоб продукт працював.",
+"c.k":"Контакти","c.h1":"Є ідея?","c.h2":"Втілимо її.","c.sub":"Пишіть — зазвичай відповідаю протягом дня.",
+"foot":"Дизайн і розробка — мої.",
+"rb.k":"Проєкти","rb.hint":"Натисніть на картку, щоб відкрити","back":"Усі проєкти"
+}};
+T.en={"rb.k":"Projects","rb.hint":"Tap a card to open","back":"All projects"};
+let LANG='en';
+const PROJECTS=[
+  {id:'gameblocker',title:'GameBlocker',img:'assets/img/gb-site.jpg',pos:'6% 50%',accent:'#ff3d8b',
+   sub:{en:'Windows app + cloud service',uk:'Програма для Windows + хмарний сервіс'}},
+  {id:'accounting',title:{en:'Accounting',uk:'Бухгалтерія'},img:'assets/img/buh-site.jpg',pos:'50% 40%',accent:'#e3c98f',
+   sub:{en:'Business website + CRM',uk:'Сайт для бізнесу + CRM'}}
+];
+const SOON=Math.max(2,6-PROJECTS.length); // placeholders: keeps a real project on screen; shrinks as projects are added
+const pick=(v)=>typeof v==='string'?v:(v[LANG]||v.en);
+const EN={};
+document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.innerHTML);
+function setLang(l){
+  const d=l==='uk'?T.uk:EN;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i];if(v!=null)e.innerHTML=v});
+  document.documentElement.lang=l;
+  document.title=l==='uk'?'Артур Скалацький — розробник продуктів':'Artur Skalatskyi — Product Developer';
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+  LANG=l; if(window.onLang) window.onLang();
+}
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(q==='uk'||q==='en'?q:saved||(/^(uk|ru)/i.test(navigator.language)?'uk':'en'));
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('[data-full]').forEach(e=>e.addEventListener('click',()=>{lbi.src=e.dataset.full;lb.classList.add('open')}));
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');e.stopImmediatePropagation()}});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- floating ribbon ---------- */
+const ribbon=document.getElementById('ribbon'),track=document.getElementById('track'),nudge=document.getElementById('nudge');
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>';
+function cardHTML(i){
+  const n=String(i+1).padStart(2,'0');
+  if(i<PROJECTS.length){const p=PROJECTS[i];
+    return `<div class="card real" data-id="${p.id}" style="--a:${p.accent}"><div class="card-in">
+      <div class="pic"><img src="${p.img}" alt="" style="object-position:${p.pos}" draggable="false"><span class="live"><i></i>${LANG==='uk'?'Працює':'Live'}</span></div>
+      <div class="txt"><b>${pick(p.title)}</b><span>${pick(p.sub)}</span></div><span class="open">${ARROW}</span></div></div>`;}
+  return `<div class="card soon"><div class="card-in"><span class="plus">${PLUS}</span>
+    <div class="txt"><b>${LANG==='uk'?'Скоро':'Soon'}</b><span>${LANG==='uk'?'Наступний проєкт':'Next project'}</span></div></div></div>`;
+}
+let setW=0,x=0;
+function renderRibbon(){
+  const total=PROJECTS.length+SOON;
+  const one=Array.from({length:total},(_,i)=>cardHTML(i)).join('');
+  track.innerHTML=one;
+  const cards=[...track.children];
+  cards.forEach((c,i)=>{c.style.setProperty('--dur',(6.5+(i*1.37)%3).toFixed(2)+'s');c.style.setProperty('--del',(-(i*1.9)%7).toFixed(2)+'s');
+    if(c.classList.contains('real')){c.tabIndex=0;c.setAttribute('role','link');c.setAttribute('aria-label',c.querySelector('b').textContent)}});
+  setW=track.scrollWidth;
+  const copies=Math.max(2,Math.ceil((ribbon.clientWidth*2)/setW)+1);
+  for(let k=1;k<copies;k++){const t=document.createElement('template');t.innerHTML=one;
+    [...t.content.children].forEach((c,i)=>{c.setAttribute('aria-hidden','true');c.style.setProperty('--dur',(6.5+(i*1.37)%3).toFixed(2)+'s');c.style.setProperty('--del',(-(i*1.9+k*2.3)%7).toFixed(2)+'s')});
+    track.appendChild(t.content)}
+  const gap=parseFloat(getComputedStyle(track).columnGap)||0;
+  setW=(track.children[total].offsetLeft-track.children[0].offsetLeft);
+}
+window.onLang=renderRibbon;
+renderRibbon();
+addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(renderRibbon,200)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BASE=reduce?0:26, HOVER=reduce?0:5, BOOST=560;
+let v=BASE,target=BASE,hover=false,held=false,last=performance.now();
+let drag=null;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!drag){
+    target=held?BOOST:(hover?HOVER:BASE);
+    v+=(target-v)*Math.min(1,dt*(held?3:1.4));
+    x-=v*dt;
+  }
+  if(setW){while(-x>=setW)x+=setW;while(x>0)x-=setW;}
+  track.style.transform=`translate3d(${x}px,0,0)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+ribbon.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+ribbon.addEventListener('pointerleave',()=>{hover=false});
+/* arrow: click = gentle push, hold = glide faster */
+let holdT;
+nudge.addEventListener('pointerdown',e=>{e.stopPropagation();v=Math.max(v,0)+380;holdT=setTimeout(()=>held=true,180)});
+['pointerup','pointerleave','pointercancel'].forEach(t=>nudge.addEventListener(t,()=>{clearTimeout(holdT);held=false}));
+nudge.addEventListener('click',e=>e.stopPropagation());
+nudge.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v+=380}});
+/* drag / swipe with inertia */
+ribbon.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.nudge'))return;
+  drag={sx:e.clientX,lx:e.clientX,t:performance.now(),moved:false,card:e.target.closest('.card.real'),id:e.pointerId,vel:0};
+});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.lx;
+  if(!drag.moved&&Math.abs(e.clientX-drag.sx)>6){drag.moved=true;ribbon.classList.add('drag');try{ribbon.setPointerCapture(e.pointerId)}catch(_){}}
+  if(drag.moved){const now=performance.now();x+=dx;drag.vel=-dx/Math.max(.008,(now-drag.t)/1000);drag.t=now}
+  drag.lx=e.clientX;
+});
+function endDrag(e){
+  if(!drag||(e&&e.pointerId!==drag.id))return;
+  if(drag.moved){v=Math.max(-900,Math.min(1400,drag.vel))}
+  else if(drag.card){openProject(drag.card.dataset.id)}
+  ribbon.classList.remove('drag');drag=null;
+}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',()=>{if(drag){ribbon.classList.remove('drag');drag=null}});
+track.addEventListener('keydown',e=>{const c=e.target.closest('.card.real');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProject(c.dataset.id)}});
+
+/* ---------- project view ---------- */
+const detail=document.getElementById('detail');
+function showProject(id){
+  const sec=document.getElementById('p-'+id);
+  if(!sec){hideProject();return}
+  document.querySelectorAll('.detail .proj').forEach(s=>s.classList.toggle('on',s===sec));
+  detail.scrollTop=0;
+  sec.querySelectorAll('.rv').forEach(e=>e.classList.remove('in'));
+  requestAnimationFrame(()=>sec.querySelectorAll('.rv').forEach(e=>io.observe(e)));
+  detail.classList.add('open');document.body.classList.add('in-detail');
+}
+function hideProject(){detail.classList.remove('open');document.body.classList.remove('in-detail')}
+let pushed=false;
+function openProject(id){history.pushState({p:id},'','#/'+id);pushed=true;showProject(id)}
+function closeProject(){if(pushed&&history.state&&history.state.p){history.back()}else{history.replaceState(null,'',location.pathname+location.search);hideProject()}}
+function route(){const m=location.hash.match(/^#\/([\w-]+)/);m?showProject(m[1]):hideProject()}
+addEventListener('popstate',route);addEventListener('hashchange',route);
+document.getElementById('back').onclick=closeProject;document.getElementById('back2').onclick=closeProject;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.classList.contains('open')&&detail.classList.contains('open'))closeProject()});
+route();
+</script>
+</body>
+</html>
