@@ -37,6 +37,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 /* nav */
 body.in-detail nav{background:rgba(10,10,12,.72);backdrop-filter:blur(16px);border-color:var(--line)}
 nav{position:fixed;top:0;left:0;right:0;z-index:65;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+/* in-app browsers (Telegram, Instagram) scroll the page under their translucent top bar while fixed elements stop below it:
+   paint the strip above the nav so content never shows through there */
+nav:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:400px;background:var(--bg);pointer-events:none}
+@media (max-width:960px){nav.scrolled,body.in-detail nav{background:rgba(10,10,12,.94)!important}}
 nav.scrolled{background:rgba(10,10,12,.72);backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font:italic 26px/1 var(--serif);letter-spacing:.2px}
